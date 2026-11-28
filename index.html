@@ -28,7 +28,8 @@ h1 {
 
 .calendar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
     gap: 20px;
     max-width: 1200px;
     margin: auto;
@@ -145,7 +146,14 @@ const currentYear = today.getFullYear();
 const currentMonth = today.getMonth(); // Dezember = 11
 const currentDay = today.getDate();
 
-for (let day = 1; day <= 24; day++) {
+const doorOrder = [
+    17, 3, 22, 8, 14, 1,
+    11, 24, 5, 19, 7, 16,
+    2, 12, 21, 9, 23, 4,
+    15, 6, 20, 13, 18, 10
+];
+    
+doorOrder.forEach(day => {
 
     const door = document.createElement('div');
     door.classList.add('door');
@@ -176,7 +184,7 @@ for (let day = 1; day <= 24; day++) {
     });
 
     calendar.appendChild(door);
-}
+});
 
 closeBtn.addEventListener('click', () => {
     modal.style.display = 'none';
