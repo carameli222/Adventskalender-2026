@@ -38,23 +38,29 @@ h1 {
 .door {
     aspect-ratio: 1;
     border-radius: 16px;
-    background: linear-gradient(145deg, #dc2626, #991b1b);
+    background: linear-gradient(145deg, #c1121f, #780000);
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 2rem;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s ease;
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
 }
 
 .door:hover {
-    transform: translateY(-4px);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+        0 0 12px rgba(255, 215, 0, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.4),
+        0 0 50px rgba(255, 215, 0, 0.2);
 }
 
 .door.locked {
-    background: #475569;
+    background: linear-gradient(145deg, #374151, #1f2937);
     cursor: not-allowed;
 }
 
